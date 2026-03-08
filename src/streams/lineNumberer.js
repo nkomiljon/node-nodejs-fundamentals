@@ -1,8 +1,20 @@
+import { Transform } from "stream";
+
 const lineNumberer = () => {
-  // Write your code here
-  // Read from process.stdin
-  // Use Transform Stream to prepend line numbers
-  // Write to process.stdout
+  const transform = new Transform({
+    transform(chunk, _, callback) {
+      const res = chunk.toString();
+      console.log(res);
+
+      const str = chunk.toString();
+      const lines = str.replace(/\n/g, " ");
+      console.log("lines: ", lines);
+
+      callback();
+    },
+  });
+
+  process.stdin.pipe(transform).pipe(process.stdout);
 };
 
 lineNumberer();

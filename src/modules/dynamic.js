@@ -1,9 +1,15 @@
+const NOT_FOUND_MESSAGE = "Plugin not found";
+
 const dynamic = async () => {
-  // Write your code here
-  // Accept plugin name as CLI argument
-  // Dynamically import plugin from plugins/ directory
-  // Call run() function and print result
-  // Handle missing plugin case
+  const pluginName = process.argv[2];
+
+  try {
+    const plugin = await import(`./plugins/${pluginName}.js`);
+    console.log(plugin.run());
+  } catch (error) {
+    console.error(`${NOT_FOUND_MESSAGE} \n${error.message}`);
+    process.exit(1);
+  }
 };
 
 await dynamic();
